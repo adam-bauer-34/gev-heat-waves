@@ -429,11 +429,15 @@ models:
     - MRI-ESM2-0_r4i1p1f1
     - MRI-ESM2-0_r5i1p1f1
     primary_member: MRI-ESM2-0_r1i1p1f1
+  # r1i1p1f1, r10i1p1f1, and r11i1p1f1 are dropped: the tas_annual_max raw file
+  # has no finite data for r10/r11 and only 15 of 46 years (2010-2024) for r1, so
+  # r10/r11 produce all-NaN fits and r1 produces a short-record fit that is not
+  # comparable to the other members. Re-add them if the raw data is re-ingested;
+  # note that re-running pproc_cmip with --bypass_checks regenerates this file
+  # from the raw member list and will restore all 30.
   NorCPM1:
-    N_members: 30
+    N_members: 27
     ensemble_members:
-    - NorCPM1_r10i1p1f1
-    - NorCPM1_r11i1p1f1
     - NorCPM1_r12i1p1f1
     - NorCPM1_r13i1p1f1
     - NorCPM1_r14i1p1f1
@@ -442,7 +446,6 @@ models:
     - NorCPM1_r17i1p1f1
     - NorCPM1_r18i1p1f1
     - NorCPM1_r19i1p1f1
-    - NorCPM1_r1i1p1f1
     - NorCPM1_r20i1p1f1
     - NorCPM1_r21i1p1f1
     - NorCPM1_r22i1p1f1

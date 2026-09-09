@@ -167,14 +167,14 @@ def plot_gev_parameters(
             vmin = np.nanpercentile(da.values[da.values > 0], 5)
             vmax = np.nanpercentile(da.values[da.values > 0], 95)
             norm = mcolors.BoundaryNorm(
-                np.linspace(vmin, vmax, HALF_BINS + 1), ncolors=HALF_BINS
+                np.linspace(vmin, vmax, HALF_BINS + 1), ncolors=HALF_BINS, clip=True
             )
         elif param in always_negative:
             cmap = mcolors.ListedColormap(blue_colors)
             vmin = np.nanpercentile(da.values[da.values < 0], 5)
             vmax = np.nanpercentile(da.values[da.values < 0], 95)
             norm = mcolors.BoundaryNorm(
-                np.linspace(vmin, vmax, HALF_BINS + 1), ncolors=HALF_BINS
+                np.linspace(vmin, vmax, HALF_BINS + 1), ncolors=HALF_BINS, clip=True
             )
         else:
             cmap = plt.get_cmap("RdYlBu_r", N_BINS)
@@ -188,6 +188,7 @@ def plot_gev_parameters(
             transform=ccrs.PlateCarree(),
             cmap=cmap,
             norm=norm,
+            extend="neither",
             add_colorbar=False,
         )
 
@@ -223,7 +224,9 @@ def plot_gev_parameters(
             )
 
         # Add an aligned colorbar on the right of each plot
-        cbar = fig.colorbar(im, ax=ax, orientation="vertical", pad=0.04, shrink=0.99)
+        cbar = fig.colorbar(
+            im, ax=ax, orientation="vertical", pad=0.04, shrink=0.99, extend="neither"
+        )
         cbar.set_label(colorbar_labels[param])
         cbar.ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f"{x:.1f}"))
 
@@ -385,17 +388,24 @@ def print_trend_significance(ds, fit, anom_type, n_se=2):
     ds : xr.Dataset
     fit : str
     anom_type : str
+        The anomaly type (e.g., 'annmean', 'raw'). 'raw' selects the
+        un-prefixed variables; anything else looks for `anom_{anom_type}`.
     n_se : float
         Number of standard errors for the CI (default 2; use 1.645 for 90%).
     """
     n_years = len(ds.year.values)
 
+    if anom_type == "raw":
+        anom_var_name = anom_type
+    else:
+        anom_var_name = f"anom_{anom_type}"
+
     for param in MLE_FIT_ATTRS[fit]["param_names"]:
         if param not in trend_params:
             continue
 
-        da = ds[f"{param}_anom_{anom_type}"] / n_years * 10.0
-        se = ds[f"se_{param}_anom_{anom_type}"] / n_years * 10.0
+        da = ds[f"{param}_{anom_var_name}"] / n_years * 10.0
+        se = ds[f"se_{param}_{anom_var_name}"] / n_years * 10.0
 
         ci_lower = da - n_se * se
         ci_upper = da + n_se * se

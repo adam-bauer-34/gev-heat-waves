@@ -14,6 +14,7 @@ HESS_REGISTRY = {
     "stat_lax": get_hessian_stat,
     "nonstat": get_hessian_nonstat,
     "stat_gumbel": get_hessian_stat_fix_shape,
+    "stat_kleinxi": get_hessian_stat_fix_shape,
     "stat_minxi": get_hessian_stat_fix_shape,
     "nonstat_gumbel_only_loc_trend": get_hessian_nonstat_only_loc_trend_fix_shape,
     "nonstat_minxi_only_loc_trend": get_hessian_nonstat_only_loc_trend_fix_shape,

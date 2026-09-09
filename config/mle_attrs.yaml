@@ -101,6 +101,30 @@ fit:
         params: ['shape_t']
         value: 0.0
 
+  stat_kleinxi:
+    N_params: 2
+    param_names: ['loc', 'scale']
+    bounds:
+      loc:   [null, null]
+      scale: [0.0,  null]
+    constraints:
+      - type: eq
+        fn: set_param
+        params: ['shape']
+        value: -0.25
+      - type: eq
+        fn: set_param
+        params: ['loc_t']
+        value: 0.0
+      - type: eq
+        fn: set_param
+        params: ['scale_t']
+        value: 0.0
+      - type: eq
+        fn: set_param
+        params: ['shape_t']
+        value: 0.0
+
   stat_minxi:
     N_params: 2
     param_names: ['loc', 'scale']
